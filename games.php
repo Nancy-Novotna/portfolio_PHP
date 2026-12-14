@@ -12,7 +12,7 @@ require_once 'db.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Games</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -54,11 +54,11 @@ require_once 'db.php';
 
     if ($resultCheck > 0) {
         while ($row = mysqli_fetch_assoc($results)) { ?>
-            <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm w-[400px]">
-                <a href="videogame.php">
+            <a href="videogame.php">
+                <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm w-[400px]">
                     <?php echo $row['title'] . " "; ?>
-                </a>
-            </div>
+                </div>
+            </a>
         <?php }
     }
 
