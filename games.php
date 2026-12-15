@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
-require_once 'db.php';
+require_once __DIR__ . '/includes/db.php';
+
+$config = require __DIR__ . '/includes/config.php';
+$db = pripojDatabazi($config);
 
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -46,23 +50,27 @@ require_once 'db.php';
     </header>
 
     <h1 class="title">LIST OF GAMES</h1>
+    <a href=""></a>
     <?php
 
     $sql = "SELECT * FROM games;";
-    $results = mysqli_query($conn, $sql);
-    $resultCheck = mysqli_num_rows($results);
+    $hry = vyberRadky($db, $sql);
 
-    if ($resultCheck > 0) {
-        while ($row = mysqli_fetch_assoc($results)) { ?>
-            <a href="videogame.php">
-                <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm w-[400px]">
-                    <?php echo $row['title'] . " "; ?>
-                </div>
-            </a>
-        <?php }
+
+
+    foreach ($hry as $hra) {
+        echo '<tr>
+        <td> 
+        <div>
+        <a href="' . $hra['slug'] . '">' . $hra['title'] . '</a> <br>
+        </div>
+        </td>
+        </tr>';
     }
+    ;
 
     ?>
+
 </body>
 
 </html>
